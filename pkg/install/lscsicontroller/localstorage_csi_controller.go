@@ -441,6 +441,7 @@ func needOrNotToUpdateExporter(cluster *hwameistoriov1alpha1.Cluster, gottenCSIC
 		if container.Name == snapshotterContainerName {
 			wantedImage := getSnapshotterImageStringFromClusterInstance(cluster)
 			if container.Image != wantedImage {
+				container.Image = wantedImage
 				lsCSIControllerToUpdate.Spec.Template.Spec.Containers[i] = container
 				needToUpdate = true
 			}
